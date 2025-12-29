@@ -7,7 +7,25 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Link } from 'expo-router';
 
+import * as Device from 'expo-device';
+
+  const payload = {
+    osName: Device.osName,
+    osVersion: Device.osVersion,
+    osBuildFingerprint: Device.osBuildFingerprint,
+    brand: Device.brand,
+    manufacturer: Device.manufacturer,
+    modelName: Device.modelName,
+    designName: Device.designName,
+    productName: Device.productName,
+    platformApiLevel: Device.platformApiLevel,
+    isDevice: Device.isDevice,
+  };
+
+
+
 export default function HomeScreen() {
+  console.log(payload);
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -73,6 +91,9 @@ export default function HomeScreen() {
           <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
           <ThemedText type="defaultSemiBold">app-example</ThemedText>.
         </ThemedText>
+      </ThemedView>
+      <ThemedView style={{ flex: 1, padding: 24, justifyContent: 'center' }}>
+        <ThemedText selectable>{JSON.stringify(payload, null, 2)}</ThemedText>
       </ThemedView>
     </ParallaxScrollView>
   );
